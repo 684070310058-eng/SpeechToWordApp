@@ -1,0 +1,84 @@
+## ── Visual Studio ──────────────────────────────────────────────────────────
+
+# User-specific files
+*.rsuser
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache/options directory
+.vs/
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# MSTest test results
+TestResults/
+
+## ── .NET ───────────────────────────────────────────────────────────────────
+
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Nuget packages
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+# NuGet v3
+project.assets.json
+
+## ── Sensitive / Secrets ────────────────────────────────────────────────────
+
+# ⚠️  NEVER commit API keys, credentials, or personal settings
+appsettings.local.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.key
+
+# Azure Speech / App user settings are stored in %APPDATA% at runtime,
+# not in the repository — see AppSettings.cs for details.
+
+## ── OS-generated files ─────────────────────────────────────────────────────
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+
+## ── JetBrains Rider ────────────────────────────────────────────────────────
+
+.idea/
+*.sln.iml
+
+## ── VS Code ────────────────────────────────────────────────────────────────
+
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json

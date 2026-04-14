@@ -1,0 +1,43 @@
+name: Build & Validate
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Build on Windows
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore NuGet packages
+        run: dotnet restore SpeechToWordApp.sln
+
+      - name: Build (Release)
+        run: dotnet build SpeechToWordApp.sln --configuration Release --no-restore
+
+      - name: Verify build output exists
+        run: |
+          if (!(Test-Path "bin\x64\Release\net8.0-windows\SpeechToWordApp.exe")) {
+            Write-Error "Build output not found!"
+            exit 1
+          }
+          Write-Host "✅ Build output verified."
+        shell: pwsh
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpeechToWordApp-Release
+          path: bin\x64\Release\net8.0-windows\
+          retention-days: 7
